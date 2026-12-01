@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silas · 数字分身 UI 重构方案对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #151b26;
+    --border: #232d3f;
+    --text-primary: #f0f4f8;
+    --text-secondary: #94a3b8;
+    --accent: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    padding: 40px 24px;
+    line-height: 1.6;
+  }
+  .header {
+    max-width: 1200px;
+    margin: 0 auto 36px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 4px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .plan-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .plan-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .card-top {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+  }
+  .plan-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .plan-tagline {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .preview-frame {
+    height: 480px;
+    border: none;
+    width: 100%;
+    background: #000;
+  }
+
+  .card-bottom {
+    padding: 20px 24px;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .action-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .action-btn:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">HUASHU-DESIGN · 三方向初稿门</div>
+  <h1>Silas 数字分身 UI 重构初稿方案</h1>
+  <p>依据 [huashu-design] 规范为您构建了 3 套完全不同风格维度的完整高保真原型，请点击预览或直接体验：</p>
+</div>
+
+<div class="grid">
+  <!-- Direction 1 -->
+  <div class="plan-card">
+    <div class="card-top">
+      <div class="plan-num">DIRECTION 01</div>
+      <div class="plan-title">Bento Grid / 现代工匠风</div>
+      <div class="plan-tagline">黑灰深空底 + 模块化卡片布局 + 细腻网格微噪点，突出独立开发者的精益工程感与信息密度。</div>
+    </div>
+    <iframe class="preview-frame" src="direction_1_bento.html"></iframe>
+    <div class="card-bottom">
+      <span style="font-size: 12px; color: var(--text-secondary);">推荐：极佳契合桌面工具开发者</span>
+      <a class="action-btn" href="direction_1_bento.html" target="_blank">全屏打开体验 ↗</a>
+    </div>
+  </div>
+
+  <!-- Direction 2 -->
+  <div class="plan-card">
+    <div class="card-top">
+      <div class="plan-num">DIRECTION 02</div>
+      <div class="plan-title">暗色毛玻璃 / 沉浸流体</div>
+      <div class="plan-tagline">霓虹光斑 + 磨砂玻璃质感 + 极光流动边框，科技感与灵动感拉满，充满数字孪生分身的赛博美感。</div>
+    </div>
+    <iframe class="preview-frame" src="direction_2_glass.html"></iframe>
+    <div class="card-bottom">
+      <span style="font-size: 12px; color: var(--text-secondary);">特点：视觉张力强、动效精致</span>
+      <a class="action-btn" href="direction_2_glass.html" target="_blank">全屏打开体验 ↗</a>
+    </div>
+  </div>
+
+  <!-- Direction 3 -->
+  <div class="plan-card">
+    <div class="card-top">
+      <div class="plan-num">DIRECTION 03</div>
+      <div class="plan-title">极简纸境 / 编排智识风</div>
+      <div class="plan-tagline">米白温润纸感 + 衬线典雅字体 + 印章与朱砂点缀，强调“文档先行、把复杂讲简单”的作者哲思品味。</div>
+    </div>
+    <iframe class="preview-frame" src="direction_3_editorial.html"></iframe>
+    <div class="card-bottom">
+      <span style="font-size: 12px; color: var(--text-secondary);">特点：人文书卷感、耐看高级</span>
+      <a class="action-btn" href="direction_3_editorial.html" target="_blank">全屏打开体验 ↗</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
