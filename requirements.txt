@@ -1,0 +1,8 @@
+# 运行依赖（换电脑后执行：pip install -r requirements.txt）
+PySide6==6.11.2
+rapidocr_onnxruntime==1.2.3
+
+# 说明：
+# - onnxruntime / opencv-python / numpy 等由 rapidocr_onnxruntime 自动带入，无需单独列出。
+# - 仅 tools/generate_icon.py（重新生成应用图标）需要 Pillow，运行主程序不需要：
+#   pip install Pillow
